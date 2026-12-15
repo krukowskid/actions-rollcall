@@ -5,7 +5,8 @@
 One required check for your pull requests that turns green only when **every check that actually ran** on the
 commit has passed.
 
-Created by [Piotr Krukowski](https://cloudchronicles.blog).
+Created by [Piotr Krukowski](https://cloudchronicles.blog). Why it exists and how it is built:
+[Required Checks vs Path Filters: One Check That Waits for Whatever Actually Ran](https://cloudchronicles.blog/blog/Required-Checks-vs-Path-Filters-One-Check-That-Waits-for-Whatever-Actually-Ran/).
 
 GitHub's required status checks are a fixed list of names. If a workflow is skipped by `paths` or `branches`
 filters, its check never reports and the pull request is stuck on "Expected — Waiting for status to be reported".
