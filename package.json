@@ -1,0 +1,35 @@
+{
+  "name": "rollcall",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub App with one required check that turns green only when every check that actually ran on the commit has passed",
+  "author": "Piotr Krukowski (https://cloudchronicles.blog)",
+  "homepage": "https://github.com/krukowskid/actions-rollcall",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/krukowskid/actions-rollcall.git"
+  },
+  "license": "FSL-1.1-ALv2",
+  "type": "module",
+  "packageManager": "pnpm@11.29.1",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "test": "node --test test/*.test.ts",
+    "register-app": "node scripts/register-app.ts",
+    "deploy:hosted": "wrangler deploy --domain rollcall.cloudchronicles.blog"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261211.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "wrangler": "4.173.1"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  }
+}

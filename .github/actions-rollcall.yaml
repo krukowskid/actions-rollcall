@@ -1,0 +1,49 @@
+# rollcall settings for one repository: https://github.com/krukowskid/actions-rollcall
+#
+# Copy this file to the same path in your repository (.github/actions-rollcall.yaml) and
+# merge it into the DEFAULT branch. rollcall reads it only from there, never from a pull
+# request, so a pull request cannot change the rules it is judged by. Changes apply from
+# the next push.
+#
+# Everything below is commented out: an empty file (or no file) means "use the defaults".
+# Uncomment only what you want to change. Mistakes are shown on the `actions-rollcall` check and
+# the defaults apply to the invalid part.
+#
+# Check names are the names shown in the pull request's checks list: for GitHub Actions
+# that is the job name (for example "test" or "build (ubuntu-latest, 24)"), not the
+# workflow name; for commit statuses it is the status context.
+
+# Checks that never count, whatever their result. "*" matches any text, for example
+# "Codacy*" or "* (windows-latest)". Matching is case-sensitive. Keep patterns narrow:
+# a pull request can rename its own jobs to match them.
+# Default: nothing. rollcall never counts its own check, and does not wait for other
+# "all checks" gates (merge-gatekeeper, Azure SDK Check Enforcer, other rollcall
+# instances) while they run, so they cannot wait for each other; their failures count.
+#
+# ignore:
+#   - "Codacy*"
+#   - "deploy-preview"
+
+# Checks to wait for before they even appear. Every check that runs on the commit must
+# pass anyway; you never need to list those. rollcall cannot know about a check that has
+# not started yet, so list one here when it can show up after everything else has
+# finished, for example a test report posted by a separate workflow_run workflow.
+# rollcall then waits for it, and fails at the timeout below if it never appears.
+# Exact names, no "*".
+# Default: nothing extra to wait for.
+#
+# expect:
+#   - "jest Tests"
+
+# How long, in seconds, no new check may appear before rollcall turns green. Workflows
+# register a few seconds after a push, so this keeps rollcall from going green before all
+# of them have shown up. Failures are reported at once, without this wait.
+# Default: 45. Allowed: 0-600 (values outside are clamped).
+#
+# settle_seconds: 45
+
+# How long, in seconds, rollcall waits for checks still queued or running, counted from
+# the first event for the commit. After that it fails with "timed out".
+# Default: 3600 (1 hour). Allowed: 60-86400 (values outside are clamped).
+#
+# timeout_seconds: 3600

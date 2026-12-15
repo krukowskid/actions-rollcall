@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rollcall",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "durable_objects": {
+    "bindings": [
+      { "name": "SHA_GATE", "class_name": "ShaGate" },
+      { "name": "HEALTH", "class_name": "HealthStore" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ShaGate"] },
+    { "tag": "v2", "new_sqlite_classes": ["HealthStore"] }
+  ],
+  // Redelivers failed webhooks and refreshes /status.
+  "triggers": { "crons": ["*/10 * * * *"] },
+  // Secrets (wrangler secret put): GITHUB_APP_ID, GITHUB_PRIVATE_KEY, GITHUB_WEBHOOK_SECRET
+  "vars": {
+    "CHECK_NAME": "actions-rollcall",
+    "SETTLE_SECONDS": "45",
+    "TIMEOUT_SECONDS": "3600",
+    "IGNORE_CHECKS": "",
+    "EXPECT_CHECKS": "",
+    "BLOCKED_ACCOUNTS": ""
+  }
+}
